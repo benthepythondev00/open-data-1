@@ -1,0 +1,26 @@
+{
+  "name": "open-data-1",
+  "displayName": "Open Data 1",
+  "version": "1.0.0",
+  "description": "20 read-only open-data tools for AI agents: Library of Congress, museum art, DataCite DOIs, US BLS and Eurostat statistics, CelesTrak orbital elements, EMBL-EBI proteins, ENA, Ensembl, ESPN, Fantasy Premier League, football competitions, geoBoundaries, InterPro, ISS position, ITIS, KEGG genes and rocket launches. Hosted remote MCP server on MCPize, Free 50 calls/mo, Pro $9/1,111 calls, Business $29/3,580 calls.",
+  "homepage": "https://mcpize.com/mcp/open-data-1",
+  "repository": "https://github.com/benthepythondev00/open-data-1",
+  "author": {
+    "name": "benthepythondev",
+    "url": "https://github.com/benthepythondev00"
+  },
+  "keywords": [
+    "open data",
+    "public data",
+    "library of congress",
+    "museum art",
+    "datacite",
+    "eurostat",
+    "bls statistics",
+    "celestrak",
+    "bioinformatics",
+    "space data",
+    "sports data",
+    "remote mcp"
+  ]
+}
