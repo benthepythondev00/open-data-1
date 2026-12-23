@@ -124,7 +124,7 @@ Space and sports:
 - Each call runs the source Actor on our account at call time. Results are current snapshots and no history is kept between calls.
 - Values use the source's own formats. Fields a source does not publish can be null. Empty search results return an empty list with count 0.
 - Upstream failures return a tool error with the HTTP status. No result is cached or reused across subscribers.
-- Calls usually finish in 2 to 30 seconds. Library of Congress and football competition calls can take up to 60 seconds, so set the Cline timeout to at least 120 seconds.
+- Calls usually finish in 2 to 30 seconds. `search_art_museum_collection` can take up to 120 seconds and `search_library_of_congress` and `get_eurostat_data` can take up to 60 seconds, so set the Cline timeout to at least 180 seconds.
 
 ## Example prompts for Cline
 
