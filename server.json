@@ -1,0 +1,140 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.benthepythondev00/open-data-1",
+  "title": "Open Data MCP: Library of Congress, Eurostat, BLS, Proteins & 20 Tools",
+  "description": "MCP server with 20 open-data tools for AI agents: Library of Congress, museums, DataCite, BLS.",
+  "repository": {
+    "url": "https://github.com/benthepythondev00/open-data-1",
+    "source": "github"
+  },
+  "websiteUrl": "https://mcpize.com/mcp/open-data-1",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://open-data-1.mcpize.run/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional when paying per call via x402 ($0.01 USDC on Base across all 20 tools). Required for MCPize Free and paid keys from https://mcpize.com/mcp/open-data-1, sent as 'Bearer <key>'. Plans: Free $0 (50 calls/month); Pro $9/month (1,111 calls/month); Business $29/month (3,580 calls/month).",
+          "placeholder": "Bearer <key>",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "auth": {
+        "type": "bearer_or_x402",
+        "header": "Authorization",
+        "format": "Bearer <key>",
+        "signupUrl": "https://mcpize.com/mcp/open-data-1",
+        "x402": {
+          "protocol": "x402",
+          "network": "base",
+          "asset": "USDC",
+          "pricePerCallUsdc": "0.01",
+          "keyless": true
+        }
+      },
+      "tools": [
+        {
+          "name": "get_bls_labor_statistics",
+          "description": "Get US Bureau of Labor Statistics time-series observations for series such as unemployment or CPI (2-30 s)."
+        },
+        {
+          "name": "get_celestrak_gp_elements",
+          "description": "Get CelesTrak General Perturbations orbital elements for space stations as OMM JSON (2-20 s)."
+        },
+        {
+          "name": "get_ebi_proteins",
+          "description": "Get protein records from the EMBL-EBI Proteins API with accession, description, type and mass (2-30 s)."
+        },
+        {
+          "name": "get_espn_scoreboards",
+          "description": "Get ESPN scoreboard events for a sport and league with teams, status and scores (2-30 s)."
+        },
+        {
+          "name": "get_eurostat_data",
+          "description": "Get Eurostat statistics rows for a dataset code and dimension filters such as geo, sex and age (2-60 s)."
+        },
+        {
+          "name": "get_fantasy_premier_league",
+          "description": "Get Fantasy Premier League player records with team, position, price, form, points and ownership (2-30 s)."
+        },
+        {
+          "name": "get_football_competitions",
+          "description": "List football leagues and competitions with area, code, seasons and current season dates (2-30 s)."
+        },
+        {
+          "name": "get_geoboundaries_regions",
+          "description": "Get geoBoundaries administrative boundaries for a country with shapes, names and GeoJSON download link (2-30."
+        },
+        {
+          "name": "get_iss_position",
+          "description": "Get the current latitude, longitude, altitude and visibility of the International Space Station (2-20 s)."
+        },
+        {
+          "name": "get_upcoming_launches",
+          "description": "List upcoming orbital rocket launches with provider, rocket, pad, mission, orbit and launch window (2-30 s)."
+        },
+        {
+          "name": "search_art_museum_collection",
+          "description": "Search the Met and Art Institute of Chicago collections for artworks with artist, date, medium and image."
+        },
+        {
+          "name": "search_cleveland_art",
+          "description": "Search the Cleveland Museum of Art open collection for artworks with creator, date, technique and image."
+        },
+        {
+          "name": "search_datacite_dois",
+          "description": "Search DataCite for DOIs and metadata of datasets, papers, software and other research outputs (2-30 s)."
+        },
+        {
+          "name": "search_ena_sequencing_runs",
+          "description": "Search the European Nucleotide Archive for sequencing runs of an organism by NCBI taxon id (2-30 s)."
+        },
+        {
+          "name": "search_ensembl_species",
+          "description": "Search Ensembl genome assemblies by species common, display or scientific name (2-30 s)."
+        },
+        {
+          "name": "search_interpro_protein_families",
+          "description": "Search InterPro for protein families, domains and sites with accession, name, type and source database (2-30."
+        },
+        {
+          "name": "search_itis_taxonomy",
+          "description": "Search ITIS for species by common name with taxonomic serial number, scientific name and record links (2-30."
+        },
+        {
+          "name": "search_kegg_genes",
+          "description": "Search KEGG genes by symbol, name or description keywords with gene id, organism and pathway links (2-30 s)."
+        },
+        {
+          "name": "search_library_of_congress",
+          "description": "Search Library of Congress collections for books, photos, audio, film or maps (5-60 s)."
+        },
+        {
+          "name": "search_monarch_diseases",
+          "description": "Search Monarch Initiative for diseases, phenotypes, genes and models with cross-references (2-30 s)."
+        }
+      ],
+      "pricing": {
+        "free": "$0 for 50 calls/month",
+        "pro": "$9/month for 1,111 calls/month",
+        "business": "$29/month for 3,580 calls/month",
+        "x402": "$0.01 USDC on Base per call (keyless HTTP 402)"
+      },
+      "documentationUrl": "https://mcpize.com/mcp/open-data-1",
+      "glamaUrl": "https://glama.ai/mcp/connectors/io.github.benthepythondev00/open-data-1"
+    }
+  },
+  "icons": [
+    {
+      "src": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-yqNFU81VQyCahkZG8-m6xNC5XJci-library-of-congress-scraper.png",
+      "mimeType": "image/png"
+    }
+  ]
+}

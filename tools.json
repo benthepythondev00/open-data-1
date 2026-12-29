@@ -1,0 +1,533 @@
+{
+  "server": "open-data-1",
+  "title": "Open Data 1: Library, Museum, Science, Space & Stats (20 Tools)",
+  "endpoint": "https://open-data-1.mcpize.run/mcp",
+  "source": "https://open-data-1.mcpize.run/api/v1/tools",
+  "fetched_at": "2026-12-29",
+  "tool_count": 20,
+  "tools": [
+    {
+      "name": "get_bls_labor_statistics",
+      "title": null,
+      "description": "Get US Bureau of Labor Statistics time-series observations for series such as unemployment or CPI (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows and 10 series.\n\nseries_ids: BLS series identifiers, e.g. [\"LNS14000000\"] (default, unemployment rate) or [\"CUUR0000SA0\"].\nstart_year / end_year: calendar years, default 2025-2026. include_annual_average: include M13 annual average\nobservations. limit: 1-20 observation rows (default 10).\n\nReturns one record per period: series_id, year, period, period_name, value, latest, footnotes, series_url and\nsource. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "end_year": {
+            "type": "integer",
+            "default": 2026
+          },
+          "series_ids": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "start_year": {
+            "type": "integer",
+            "default": 2025
+          },
+          "include_annual_average": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "examplePrompt": "Get US unemployment rate data for 2024",
+      "exampleArgs": {
+        "end_year": 2024,
+        "series_ids": [
+          "LNS14000000"
+        ],
+        "start_year": 2024
+      }
+    },
+    {
+      "name": "get_celestrak_gp_elements",
+      "title": null,
+      "description": "Get CelesTrak General Perturbations orbital elements for space stations as OMM JSON (2-20 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 satellite records (default 10).\n\nReturns one record per satellite: object_name, object_id, norad_cat_id, epoch, mean_motion, eccentricity,\ninclination, ra_of_asc_node, mean_anomaly, ephemeris_type, element_set_no, rev_at_epoch, bstar, mean_motion_dot,\nsource and scraped_at. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "Get orbital elements for current space stations",
+      "exampleArgs": {
+        "limit": 5
+      }
+    },
+    {
+      "name": "get_ebi_proteins",
+      "title": null,
+      "description": "Get protein records from the EMBL-EBI Proteins API with accession, description, type and mass (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 protein records (default 10).\n\nReturns one record per protein: id (accession), accession, description, type, comments_type, features_type,\ndbreferences_id, dbreferences_type, category, proteinexistence, created, version, modified, mass, source and\nscraped_at. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "Retrieve information on 3 protein sequences",
+      "exampleArgs": {
+        "limit": 3
+      }
+    },
+    {
+      "name": "get_espn_scoreboards",
+      "title": null,
+      "description": "Get ESPN scoreboard events for a sport and league with teams, status and scores (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nsport: football, basketball, baseball (default) or hockey. league: ESPN league slug, e.g. \"mlb\" (default),\n\"nfl\", \"nba\" or \"nhl\". limit: 1-20 events (default 10).\n\nReturns one record per event: id, uid, name, short_name, date, status_id, status_name, status_description,\nstatus_state, season_year, season_type, venue, attendance, sport, league, home_team, home_score, home_winner,\naway_team, away_score, away_winner and team records. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "sport": {
+            "type": "string",
+            "default": "baseball"
+          },
+          "league": {
+            "type": "string",
+            "default": "mlb"
+          }
+        }
+      },
+      "examplePrompt": "Get current NBA basketball scores",
+      "exampleArgs": {
+        "limit": 5,
+        "sport": "basketball",
+        "league": "nba"
+      }
+    },
+    {
+      "name": "get_eurostat_data",
+      "title": null,
+      "description": "Get Eurostat statistics rows for a dataset code and dimension filters such as geo, sex and age (2-60 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows and 10 filters.\n\ndataset_code: Eurostat dataset code, e.g. \"demo_pjan\" (default, population) or \"une_rt_m\". dimension_filters:\ndimension=value filters, e.g. [\"geo=DE\", \"sex=T\", \"age=TOTAL\"] (default). since_time_period: earliest year or period\n(default \"2024\"). language: en (default), de or fr. limit: 1-20 observation rows (default 10).\n\nReturns one record per observation: dataset_code, dataset_label, dimensions, dimension_labels, time_period,\ngeo, unit, value, status, updated_at, source_url and source. Upstream failures return ToolError with HTTP\nstatus.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "language": {
+            "type": "string",
+            "default": "en"
+          },
+          "dataset_code": {
+            "type": "string",
+            "default": "demo_pjan"
+          },
+          "dimension_filters": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "since_time_period": {
+            "type": "string",
+            "default": "2024"
+          }
+        }
+      },
+      "examplePrompt": "Get population data for Germany",
+      "exampleArgs": {
+        "dataset_code": "demo_pjan",
+        "dimension_filters": [
+          "geo=DE"
+        ]
+      }
+    },
+    {
+      "name": "get_fantasy_premier_league",
+      "title": null,
+      "description": "Get Fantasy Premier League player records with team, position, price, form, points and ownership (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nquery: optional case-insensitive text filter applied to returned records, e.g. \"Salah\" or \"Arsenal\"; empty\nreturns the first players. limit: 1-20 player records (default 10).\n\nReturns one record per player: id, status, first_name, second_name, web_name, bps, code, form, news, team,\nbonus, photo, saves, region, source and scraped_at. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "query": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "examplePrompt": "Check stats for Mohamed Salah in FPL",
+      "exampleArgs": {
+        "limit": 1,
+        "query": "Salah"
+      }
+    },
+    {
+      "name": "get_football_competitions",
+      "title": null,
+      "description": "List football leagues and competitions with area, code, seasons and current season dates (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 competitions (default 10); the source publishes 192 competitions and more than 20 needs the Apify\nActor directly.\n\nReturns one record per competition: id, area_id, currentseason_id, name, area_name, type, code, area_code, plan,\nlastupdated, numberofavailableseasons, enddate, startdate, currentmatchday, source and scraped_at. Upstream\nfailures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "List available football leagues",
+      "exampleArgs": {
+        "limit": 10
+      }
+    },
+    {
+      "name": "get_geoboundaries_regions",
+      "title": null,
+      "description": "Get geoBoundaries administrative boundaries for a country with shapes, names and GeoJSON download link (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\ncountry_code: three-letter ISO code, e.g. \"DEU\" (default), \"USA\" or \"KEN\". admin_level: ADM0, ADM1 (default,\nstates or provinces) or ADM2. limit: 1-20 boundary records (default 10).\n\nReturns one record per requested boundary: boundary_id, boundary_name, country_code, boundary_year,\nboundary_type, boundary_source, license, source_url, updated_at, build_date, unit_count, download_url (GeoJSON),\nsource and scraped_at. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "admin_level": {
+            "type": "string",
+            "default": "ADM1"
+          },
+          "country_code": {
+            "type": "string",
+            "default": "DEU"
+          }
+        }
+      },
+      "examplePrompt": "Get administrative boundary data for Kenya",
+      "exampleArgs": {
+        "admin_level": "ADM1",
+        "country_code": "KEN"
+      }
+    },
+    {
+      "name": "get_iss_position",
+      "title": null,
+      "description": "Get the current latitude, longitude, altitude and visibility of the International Space Station (2-20 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 records (default 5); the live feed answers one current position per call.\n\nReturns one record: timestamp, message, latitude, longitude, source and scraped_at. Upstream failures return\nToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 5
+          }
+        }
+      },
+      "examplePrompt": "Where is the ISS right now?",
+      "exampleArgs": {
+        "limit": 1
+      }
+    },
+    {
+      "name": "get_upcoming_launches",
+      "title": null,
+      "description": "List upcoming orbital rocket launches with provider, rocket, pad, mission, orbit and launch window (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nlimit: 1-20 upcoming launches (default 10).\n\nReturns one record per launch: id, name, pad_id, rocket_id, status_id, mission_id, net_precision_id,\nlaunch_service_provider_id, program_id, location_id, orbit_id, configuration_id, pad_name, status_name, source\nand scraped_at. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          }
+        }
+      },
+      "examplePrompt": "List the next 5 upcoming rocket launches",
+      "exampleArgs": {
+        "limit": 5
+      }
+    },
+    {
+      "name": "search_art_museum_collection",
+      "title": null,
+      "description": "Search the Met and Art Institute of Chicago collections for artworks with artist, date, medium and image links (10-120 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nsearch_query: subject or artist, e.g. \"impressionism\" (default), \"sunflowers\" or \"Monet\". museum: artic (default),\nmet or both. department: Met department filter such as \"European Paintings\". artist_filter: keep only works whose\nartist name contains this text, e.g. \"Monet\". on_display: only works on view (Met). has_images: only works with\nimages (default true). limit: 1-20 artworks (default 10).\n\nReturns one record per artwork: id, museum, title, artist, artist_bio, artist_nationality, date, begin_date,\nend_date, medium, dimensions, department, classification, culture, period, dynasty, credit_line, accession_number,\nis_public_domain, primary_image, primary_image_small, additional_images, gallery_number, is_on_view, object_url,\nsubjects and artwork_type. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "museum": {
+            "type": "string",
+            "default": "artic"
+          },
+          "department": {
+            "type": "string",
+            "default": ""
+          },
+          "has_images": {
+            "type": "boolean",
+            "default": true
+          },
+          "on_display": {
+            "type": "boolean",
+            "default": false
+          },
+          "search_query": {
+            "type": "string",
+            "default": "impressionism"
+          },
+          "artist_filter": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "examplePrompt": "Show me Monet paintings on display at the Met",
+      "exampleArgs": {
+        "museum": "met",
+        "on_display": true,
+        "search_query": "Monet"
+      }
+    },
+    {
+      "name": "search_cleveland_art",
+      "title": null,
+      "description": "Search the Cleveland Museum of Art open collection for artworks with creator, date, technique and image links (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nquery: artwork, artist or collection keywords, e.g. \"monet\" (default), \"bowl\" or \"Buddha\". limit: 1-20 artworks\n(default 10).\n\nReturns one record per artwork: object_id, accession_number, title, creation_date, artists, culture, technique,\ndepartment, object_type, measurements, license, image_url and object_url. Upstream failures return ToolError with\nHTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "query": {
+            "type": "string",
+            "default": "monet"
+          }
+        }
+      },
+      "examplePrompt": "Search for Buddha statues in the Cleveland museum collection",
+      "exampleArgs": {
+        "limit": 5,
+        "query": "Buddha"
+      }
+    },
+    {
+      "name": "search_datacite_dois",
+      "title": null,
+      "description": "Search DataCite for DOIs and metadata of datasets, papers, software and other research outputs (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nquery: full-text metadata search, e.g. \"climate\" (default), \"genome\" or \"covid\". prefix: optional registrant\nprefix such as \"10.5281\" to narrow to one repository. limit: 1-20 records (default 10).\n\nReturns one record per DOI: doi, title, creators, publisher, publication_year, resource_type, subjects, language,\nabstract, registered_at, updated_at, doi_url and source. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "query": {
+            "type": "string",
+            "default": "climate"
+          },
+          "prefix": {
+            "type": "string",
+            "default": ""
+          }
+        }
+      },
+      "examplePrompt": "Find research datasets related to climate change",
+      "exampleArgs": {
+        "limit": 5,
+        "query": "climate change"
+      }
+    },
+    {
+      "name": "search_ena_sequencing_runs",
+      "title": null,
+      "description": "Search the European Nucleotide Archive for sequencing runs of an organism by NCBI taxon id (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\ntaxon_id: NCBI taxonomy identifier as text, e.g. \"9606\" (default, human), \"10090\" (mouse) or \"7227\" (fruit\nfly). limit: 1-20 sequencing runs (default 10).\n\nReturns one record per run: run_accession, description, taxon_id, scientific_name, instrument_platform,\nlibrary_strategy, first_public, record_url, source and scraped_at. Upstream failures return ToolError with HTTP\nstatus.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "taxon_id": {
+            "type": "string",
+            "default": "9606"
+          }
+        }
+      },
+      "examplePrompt": "Find sequencing runs for fruit flies",
+      "exampleArgs": {
+        "limit": 5,
+        "taxon_id": "7227"
+      }
+    },
+    {
+      "name": "search_ensembl_species",
+      "title": null,
+      "description": "Search Ensembl genome assemblies by species common, display or scientific name (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nquery: species name substring, e.g. \"human\" (default), \"mouse\", \"zebrafish\" or \"Pan troglodytes\". limit: 1-20\nspecies assemblies (default 10).\n\nReturns one record per species assembly: scientific_name, display_name, common_name, taxon_id, assembly,\naccession, division, aliases, release, groups, source and scraped_at. Upstream failures return ToolError with HTTP\nstatus.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "query": {
+            "type": "string",
+            "default": "human"
+          }
+        }
+      },
+      "examplePrompt": "Find genome assembly info for zebrafish",
+      "exampleArgs": {
+        "limit": 1,
+        "query": "zebrafish"
+      }
+    },
+    {
+      "name": "search_interpro_protein_families",
+      "title": null,
+      "description": "Search InterPro for protein families, domains and sites with accession, name, type and source database (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nquery: search expression accepted by InterPro, e.g. \"kinase\" (default), \"zinc finger\" or \"IPR000001\". limit:\n1-20 entries (default 10).\n\nReturns one record per entry: name, type, accession, source_database, source and scraped_at. Upstream failures\nreturn ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "query": {
+            "type": "string",
+            "default": "kinase"
+          }
+        }
+      },
+      "examplePrompt": "Search for zinc finger protein domains",
+      "exampleArgs": {
+        "limit": 5,
+        "query": "zinc finger"
+      }
+    },
+    {
+      "name": "search_itis_taxonomy",
+      "title": null,
+      "description": "Search ITIS for species by common name with taxonomic serial number, scientific name and record links (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nquery: common-name search submitted to ITIS, e.g. \"wolf\" (default), \"bald eagle\" or \"polar bear\". limit: 1-20\nrecords (default 10).\n\nReturns one record per taxon: tsn, common_name, language, taxonomy_url, source and scraped_at. Upstream\nfailures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "query": {
+            "type": "string",
+            "default": "wolf"
+          }
+        }
+      },
+      "examplePrompt": "Find scientific name for polar bear",
+      "exampleArgs": {
+        "limit": 1,
+        "query": "polar bear"
+      }
+    },
+    {
+      "name": "search_kegg_genes",
+      "title": null,
+      "description": "Search KEGG genes by symbol, name or description keywords with gene id, organism and pathway links (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nquery: gene symbol, name or description keywords, e.g. \"insulin\" (default), \"TP53\" or \"glycolysis\". limit:\n1-20 genes (default 10).\n\nReturns one record per gene: entry_id, description, source and scraped_at. Upstream failures return ToolError\nwith HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "query": {
+            "type": "string",
+            "default": "insulin"
+          }
+        }
+      },
+      "examplePrompt": "Search for the TP53 gene in KEGG",
+      "exampleArgs": {
+        "limit": 1,
+        "query": "TP53"
+      }
+    },
+    {
+      "name": "search_library_of_congress",
+      "title": null,
+      "description": "Search Library of Congress collections for books, photos, audio, film or maps (5-60 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nquery: keywords, e.g. \"python\" (default), \"civil war\" or \"jazz\". resource_type: books (default), photos, audio,\nfilm-and-videos or maps. limit: 1-20 records (default 10).\n\nReturns one record per item: item_id, title, date, contributors, description, subjects, languages,\noriginal_formats, online_formats, image_url, item_url, source and scraped_at. Upstream failures return ToolError\nwith HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "query": {
+            "type": "string",
+            "default": "python"
+          },
+          "resource_type": {
+            "type": "string",
+            "default": "books"
+          }
+        }
+      },
+      "examplePrompt": "Find 5 historical photos of the American Civil War",
+      "exampleArgs": {
+        "limit": 5,
+        "query": "civil war",
+        "resource_type": "photos"
+      }
+    },
+    {
+      "name": "search_monarch_diseases",
+      "title": null,
+      "description": "Search Monarch Initiative for diseases, phenotypes, genes and models with cross-references (2-30 s).\nPlan cost: 1 MCPize call (Free 50/mo, Pro $9 for 1,111 calls, Business $29 for 3,580 calls). Hard cap: max 20 rows.\n\nquery: search expression accepted by Monarch Initiative, e.g. \"diabetes\" (default), \"Marfan syndrome\" or\n\"HP:0001166\". limit: 1-20 records (default 10).\n\nReturns one record per entity: id, name, highlighting_name, description, category, xref, synonym, subsets,\nnamespace, file_source, provided_by and has_phenotype_count. Upstream failures return ToolError with HTTP status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "default": 10
+          },
+          "query": {
+            "type": "string",
+            "default": "diabetes"
+          }
+        }
+      },
+      "examplePrompt": "Look up information about Marfan syndrome",
+      "exampleArgs": {
+        "limit": 3,
+        "query": "Marfan syndrome"
+      }
+    }
+  ]
+}

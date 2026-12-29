@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "open-data-1": {
+      "url": "https://open-data-1.mcpize.run/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_MCPIZE_API_KEY"
+      }
+    }
+  }
+}

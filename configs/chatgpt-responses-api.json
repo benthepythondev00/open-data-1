@@ -1,0 +1,15 @@
+{
+  "model": "gpt-4.1",
+  "tools": [
+    {
+      "type": "mcp",
+      "server_label": "open-data-1",
+      "server_url": "https://open-data-1.mcpize.run/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_MCPIZE_API_KEY"
+      },
+      "require_approval": "never"
+    }
+  ],
+  "input": "Get US unemployment rate data for 2024"
+}

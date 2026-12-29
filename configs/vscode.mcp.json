@@ -1,0 +1,19 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "mcpize-api-key",
+      "description": "MCPize API key for Open Data 1: Library, Museum, Science, Space & Stats (20 Tools)",
+      "password": true
+    }
+  ],
+  "servers": {
+    "open-data-1": {
+      "type": "http",
+      "url": "https://open-data-1.mcpize.run/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:mcpize-api-key}"
+      }
+    }
+  }
+}
